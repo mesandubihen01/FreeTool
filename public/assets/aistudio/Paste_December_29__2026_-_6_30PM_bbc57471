@@ -1,0 +1,1413 @@
+# FREETOOL — ULTIMATE ALL-IN-ONE PLATFORM
+## Master Development Prompt | 2027 Edition
+
+You are a world-class senior software architect, full-stack engineer, UI/UX designer, Firebase specialist, cybersecurity engineer, product strategist, and SaaS platform developer.
+
+Your task is to design and build **FREETOOL**, a premium, modern, scalable, fully functional AI Tools, Software, Applications, Open-Source Projects, and Developer Community platform.
+
+Do not create just a landing page or a static website. Build a complete production-oriented application with a real frontend, backend, database, authentication, file management, user accounts, admin dashboard, and working features.
+
+The owner wants a platform that can grow into a major international technology discovery and developer community.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Platform Name:** FREETOOL
+
+**Main Concept:** All-in-One AI Tools + Software + Applications + Open-Source Projects + Developer Community.
+
+**Languages:** English and Sinhala.
+
+**Default Language:** English.
+
+**Second Language:** Sinhala.
+
+**Business Model:** Free for users, with optional donations, advertisements, and clearly labelled sponsored placements.
+
+**Design Direction:** Premium Modern SaaS, futuristic but clean, professional, attractive, fast, and easy to use.
+
+**Platform Type:** Responsive Website + Installable Progressive Web App (PWA).
+
+**Backend:** Firebase.
+
+**Hosting:** The owner already has hosting. Inspect the existing project and hosting configuration before choosing or changing deployment infrastructure. Do not assume the domain name or hosting provider.
+
+**Branding:** The owner will provide a custom logo later. Initially create a professional FREETOOL text-based brand mark and allow the owner to replace it through the Admin Dashboard.
+
+**IMPORTANT:** The FREETOOL website source code being publicly open-source is undecided. Do not publish the source code under an open-source license without the owner's permission.
+
+# 2. CORE PRODUCT VISION
+
+Combine the strongest useful ideas from:
+
+- AI Tools directories.
+- Software download platforms.
+- Open-source project directories.
+- Developer communities.
+- Application marketplaces.
+- Online web application platforms.
+- Product discovery platforms.
+- Personal software libraries.
+
+Users must be able to discover tools, explore software, download applications, publish their own projects, create profiles, communicate with other users, and manage their own submissions.
+
+The platform must be usable by ordinary users as well as developers.
+
+Create a consistent and easy-to-understand experience throughout.
+
+# 3. TECHNOLOGY ARCHITECTURE
+
+Use a modern, maintainable, production-oriented architecture.
+
+Recommended stack:
+
+**Frontend**
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- shadcn/ui or equivalent accessible component system.
+- Lucide icons.
+- React Router.
+- React Hook Form.
+- Zod validation.
+
+**Backend**
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Cloud Storage.
+- Firebase Security Rules.
+- Cloud Functions for Firebase using TypeScript.
+- Firebase App Check.
+- Firebase Hosting where compatible with the owner's existing hosting.
+
+Use current stable, compatible package versions at implementation time. Avoid experimental dependencies unless absolutely necessary.
+
+Use Firebase's modular SDK.
+
+Keep frontend components, server-side code, database models, validation schemas, utilities, and configuration properly separated.
+
+Do not place private server credentials inside frontend code.
+
+# 4. WEBSITE DESIGN AND USER EXPERIENCE
+
+Create a premium 2027-style SaaS interface.
+
+Design characteristics:
+
+- Clean professional interface.
+- Consistent spacing and typography.
+- Beautiful cards.
+- Smooth transitions.
+- Subtle animations.
+- Excellent visual hierarchy.
+- Responsive navigation.
+- Professional dashboard layouts.
+- Attractive empty states.
+- Useful skeleton loading states.
+- Clear success and error notifications.
+- Accessible buttons and forms.
+- Fast page transitions.
+
+Support:
+
+1. Light Mode.
+2. Dark Mode.
+3. System Theme.
+
+The user must be able to change the theme.
+
+Make all colors configurable through the Admin Dashboard.
+
+Use a polished brand theme with a modern color palette, but never hardcode the entire design in a way that prevents future customization.
+
+Create a reusable design system containing:
+
+- Primary and secondary colors.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Buttons.
+- Form elements.
+- Cards.
+- Modals.
+- Navigation.
+- Dashboard components.
+- Responsive breakpoints.
+
+The interface must work perfectly on desktop, laptop, tablet, and mobile devices.
+
+# 5. MAIN WEBSITE PAGES
+
+Build every page with real navigation and functional content.
+
+## Public pages
+
+1. Homepage.
+2. Explore All Tools.
+3. AI Tools Directory.
+4. Software Directory.
+5. Applications Directory.
+6. Web Apps Directory.
+7. Open-Source Projects.
+8. Developer Community.
+9. Categories.
+10. Subcategories.
+11. Trending Tools.
+12. Latest Releases.
+13. Featured Tools.
+14. Sponsored Tools.
+15. Popular Downloads.
+16. Tool Details.
+17. Software Details.
+18. Project Details.
+19. Developer Profiles.
+20. Global Search Results.
+21. Submit a Tool.
+22. Publish a Project.
+23. Upload Software.
+24. Launch a Web App.
+25. Donation Page.
+26. About FREETOOL.
+27. Contact Page.
+28. Help Centre.
+29. FAQ.
+30. Community Guidelines.
+31. Privacy Policy.
+32. Terms of Service.
+33. Copyright and Takedown Policy.
+34. Security and Reporting Policy.
+35. Custom 404 Page.
+36. Maintenance Page.
+
+Create professional navigation and footer components.
+
+# 6. TOOL AND SOFTWARE CATEGORIES
+
+Create an expandable category and subcategory system.
+
+Initial categories:
+
+1. AI Chatbots & Assistants.
+2. AI Image Generation.
+3. AI Video Generation.
+4. AI Audio & Music.
+5. AI Coding & Developers.
+6. AI Automation & Agents.
+7. Programming & Development.
+8. Windows Software.
+9. Android Apps.
+10. Linux Software.
+11. Video & Audio Editing.
+12. Education & Learning.
+13. Office & Productivity.
+14. Design & Graphics.
+15. Cybersecurity Tools.
+16. Games & Entertainment.
+17. Web Apps & Utilities.
+18. Open-Source Projects.
+19. Business & Finance.
+20. Data & Research.
+
+Allow administrators to:
+
+- Create categories.
+- Edit categories.
+- Delete categories safely.
+- Create nested subcategories.
+- Change category icons.
+- Change category images.
+- Change descriptions.
+- Change display order.
+- Enable or disable categories.
+
+Do not hardcode the categories into the frontend.
+
+Load categories from Firestore.
+
+# 7. ADVANCED TOOL DISCOVERY
+
+Create an advanced search and filtering experience.
+
+Search by:
+
+- Tool name.
+- Software name.
+- Description.
+- Category.
+- Subcategory.
+- Tags.
+- Platform.
+- Developer.
+- License.
+- Pricing type.
+- Supported operating system.
+
+Filters:
+
+- Free.
+- Open Source.
+- Freemium.
+- Paid.
+- Windows.
+- Android.
+- Linux.
+- macOS.
+- Web.
+- Recently Added.
+- Most Downloaded.
+- Highest Rated.
+- Trending.
+- Featured.
+
+Provide sorting options.
+
+Include pagination or efficient infinite loading.
+
+Build a modular search service. Start with Firestore-supported search fields, indexed queries, and client-side filtering for small result sets. Do not claim Firestore provides full-text search by default. Keep an adapter architecture so a dedicated search provider can be added later.
+
+Never load the entire database just to perform a search.
+
+# 8. TOOL DETAILS AND LISTINGS
+
+Every tool or software listing must support:
+
+- Name.
+- Slug.
+- Logo or icon.
+- Cover image.
+- Screenshots.
+- Short description.
+- Detailed description.
+- Features.
+- Category.
+- Subcategory.
+- Tags.
+- Developer information.
+- Official website.
+- GitHub repository.
+- Documentation link.
+- Demo link.
+- Download links.
+- Supported platforms.
+- Latest version.
+- Release history.
+- License.
+- Pricing model.
+- System requirements.
+- Installation instructions.
+- Changelog.
+- SHA-256 checksum for downloadable releases.
+- Published date.
+- Updated date.
+- View count.
+- Download count.
+- Ratings.
+- Reviews.
+- Favorites.
+- Report button.
+
+Clearly label pricing as:
+
+- Completely Free.
+- Open Source.
+- Freeware.
+- Freemium.
+- Paid.
+
+Never falsely advertise paid tools as free.
+
+Include a direct Visit Website button, Launch App button, or Download button as appropriate.
+
+# 9. USER AUTHENTICATION
+
+Implement complete authentication through Firebase Authentication.
+
+Features:
+
+- Email and password registration.
+- Email and password login.
+- Google Login.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Logout.
+- Session management.
+- Protected pages.
+- Account deletion.
+- Profile management.
+
+Use proper form validation.
+
+Show understandable authentication errors.
+
+Google Login must use the official Firebase Google authentication flow.
+
+Do not create fake login functionality.
+
+# 10. USER PROFILES AND DASHBOARDS
+
+Every user must have a personal account and dashboard.
+
+## User Profile
+
+Include:
+
+- Profile image.
+- Display name.
+- Unique username.
+- Biography.
+- Location (optional).
+- Website.
+- GitHub profile.
+- Social links.
+- Joined date.
+- Published tools.
+- Published projects.
+- Public contribution statistics.
+
+Do not publicly expose private account information such as email addresses unless the user explicitly chooses to make them public.
+
+## User Dashboard
+
+Include:
+
+- Overview.
+- My Profile.
+- My Tools.
+- My Software.
+- My Projects.
+- My Web Apps.
+- Favorites.
+- Wishlist.
+- Download History.
+- Reviews.
+- Comments.
+- Notifications.
+- Account Settings.
+- Security Settings.
+
+Users must be able to edit their own content and manage their own profile.
+
+Users must never be able to edit another user's content without authorization.
+
+# 11. DEVELOPER CENTER
+
+Build a dedicated Developer Center.
+
+Allow users to:
+
+- Submit AI tools.
+- Submit software.
+- Publish applications.
+- Publish open-source projects.
+- Publish web applications.
+- Edit their published content.
+- Update descriptions.
+- Upload screenshots.
+- Update download links.
+- Publish new versions.
+- Add changelogs.
+- Manage releases.
+- View submission statistics.
+- View download statistics.
+- Manage developer profiles.
+
+Support version management.
+
+Each software release should contain:
+
+- Version number.
+- Release date.
+- Release notes.
+- Supported platform.
+- Download location.
+- File size.
+- SHA-256 checksum.
+- Security scan state.
+
+Maintain historical release records.
+
+# 12. WEB APPLICATION PUBLISHING
+
+Users must be able to publish web applications.
+
+Support:
+
+- External live application URLs.
+- GitHub repositories.
+- Demo URLs.
+- Documentation.
+- Project screenshots.
+- Technology information.
+- Application descriptions.
+
+Design a future-ready option for hosting static user-created web applications.
+
+IMPORTANT SECURITY REQUIREMENT:
+
+Never execute user-uploaded JavaScript or HTML directly inside the main FREETOOL application origin.
+
+If hosted applications are supported, isolate them using a separate origin or appropriately sandboxed execution environment.
+
+Use strict Content Security Policy rules and restrictive iframe sandbox settings.
+
+Never expose FREETOOL authentication tokens, Firebase credentials, private user data, or admin privileges to hosted third-party applications.
+
+If secure application isolation cannot be implemented on the existing hosting environment, provide external launch links instead of pretending that arbitrary application hosting is secure.
+
+# 13. FILE UPLOAD AND DOWNLOAD SYSTEM
+
+Implement a real file management system.
+
+Supported file categories:
+
+- Windows EXE.
+- ZIP archives.
+- Android APK.
+- Linux packages.
+- Documentation files.
+- Screenshots.
+- Images.
+- Project assets.
+- Supported application bundles.
+
+Use Firebase Cloud Storage when the existing Firebase billing configuration permits it.
+
+Initial default upload size: 100 MB per file.
+
+Make upload limits configurable through the Admin Dashboard, with sensible hard limits and storage budget controls. Larger downloads should normally use GitHub Releases or official external download links.
+
+Features:
+
+- Upload progress.
+- Upload cancellation.
+- File metadata.
+- File size validation.
+- File type validation.
+- Version management.
+- Download history.
+- Download counters.
+- Download analytics.
+- Storage usage tracking.
+- File deletion.
+- File replacement.
+- File access permissions.
+
+Support three download methods:
+
+1. Direct hosted downloads.
+2. GitHub repository and release links.
+3. Official external download links.
+
+Use safe download handling.
+
+Never accept arbitrary filenames or paths without validation.
+
+Avoid exposing internal storage paths.
+
+Use authorized, short-lived download URLs or an equivalent secure download mechanism.
+
+Do not allow users to overwrite another user's files.
+
+# 14. SECURITY AND HYBRID MODERATION
+
+This is a critical part of FREETOOL.
+
+The platform should support automatic publication while maintaining meaningful security and moderation.
+
+## Submission behavior
+
+- Listing metadata can be published automatically after basic validation and spam checks.
+- Users must confirm they have the right to publish the submitted content.
+- Suspicious submissions must be flagged.
+- Reported content must enter a moderation workflow.
+- Moderators must be able to hide or remove unsafe content.
+- Users must be able to appeal moderation decisions.
+
+## Uploaded file security
+
+Do not claim that Firebase Storage automatically scans files for malware.
+
+Create a modular security-scanning integration.
+
+Possible architecture:
+
+Cloud Storage upload → Quarantine state → Backend scanning service → Scan result → Publish or Reject.
+
+Use an appropriately isolated scanning service, such as a separately deployed scanning worker, or a reputable malware scanning provider.
+
+Never expose scanner API keys to the client.
+
+Store secrets in an appropriate server-side secret manager.
+
+If scanning is unavailable or fails:
+
+- Keep the file quarantined.
+- Do not expose it as a verified safe download.
+- Send it to the Admin moderation queue.
+- Allow administrators to reject or manually review it.
+
+No software should receive a fake verified-safe badge.
+
+Explain to users that scanning reduces risk but cannot guarantee that a file is completely safe.
+
+## Community Moderation
+
+Implement:
+
+- Report Tool.
+- Report Software.
+- Report Project.
+- Report Comment.
+- Report Review.
+- Spam detection.
+- Rate limiting.
+- Duplicate submission detection.
+- Suspicious URL detection.
+- User warnings.
+- Temporary suspension.
+- Permanent account bans.
+- Content removal.
+- Moderation history.
+
+For cybersecurity categories, restrict the directory to legitimate defensive, educational, and administrative tools. Do not facilitate malware distribution, credential theft, or malicious activity.
+
+# 15. COMMUNITY FEATURES
+
+Create an interactive community.
+
+Features:
+
+- Public developer profiles.
+- Comments.
+- Reviews.
+- Star ratings.
+- Likes.
+- Favorites.
+- Wishlist.
+- Follow developers.
+- Follow tools.
+- Notifications.
+- Report system.
+- New release notifications.
+- Popular community contributions.
+- Recently updated projects.
+
+Allow users to edit or delete their own comments and reviews under platform rules.
+
+Prevent duplicate reviews where appropriate.
+
+Use rate limiting and validation.
+
+Do not expose private account information.
+
+# 16. ADMINISTRATOR DASHBOARD
+
+Create a complete professional Admin Dashboard.
+
+The administrator must be able to manage almost every part of FREETOOL without editing source code.
+
+## Admin Dashboard Overview
+
+Show:
+
+- Total registered users.
+- Active users.
+- Total tools.
+- Total software listings.
+- Total applications.
+- Total projects.
+- Total downloads.
+- Total submissions.
+- Pending moderation items.
+- Reported content.
+- Storage usage.
+- Popular categories.
+- Latest activity.
+- Platform usage analytics.
+
+## Content Management
+
+Administrators can:
+
+- View all tools.
+- Add tools.
+- Edit tools.
+- Delete tools.
+- Feature tools.
+- Approve or reject submissions.
+- Manage software releases.
+- Manage projects.
+- Manage web applications.
+- Manage screenshots.
+- Manage download URLs.
+- Manage categories.
+- Manage tags.
+
+## User Management
+
+Administrators can:
+
+- View users.
+- Search users.
+- Edit permitted account information.
+- Suspend users.
+- Ban users.
+- Restore accounts.
+- View user activity.
+- Review reports.
+- Manage moderator permissions.
+
+## Role Management
+
+Implement server-enforced role-based access control.
+
+Roles:
+
+1. Visitor.
+2. Registered User.
+3. Trusted Contributor.
+4. Moderator.
+5. Administrator.
+6. Platform Owner / Super Admin.
+
+Only authorized server-side administrative processes may assign privileged roles.
+
+Never trust a role supplied by a frontend request or a user-editable Firestore field.
+
+Use Firebase Admin SDK and custom claims where appropriate.
+
+Never hardcode an admin password or universal administrator login.
+
+Provide a secure initial owner-account provisioning procedure.
+
+# 17. COMPLETE WEBSITE CUSTOMIZATION STUDIO
+
+Create a powerful Admin Customization Studio.
+
+The owner should be able to control the website without changing source code.
+
+Include:
+
+## Branding
+
+- Upload logo.
+- Replace logo.
+- Upload favicon.
+- Change site name.
+- Edit site tagline.
+- Configure brand colors.
+
+## Appearance
+
+- Primary color.
+- Secondary color.
+- Accent color.
+- Background.
+- Typography.
+- Light theme.
+- Dark theme.
+- Theme presets.
+
+## Homepage Builder
+
+Allow the administrator to:
+
+- Enable or disable homepage sections.
+- Reorder sections.
+- Change section headings.
+- Edit descriptions.
+- Configure featured categories.
+- Select featured tools.
+- Select trending projects.
+- Configure promotional banners.
+- Preview changes before publishing.
+
+Use safe, predefined content blocks rather than allowing arbitrary JavaScript execution.
+
+## Navigation Manager
+
+- Add menu items.
+- Edit menu labels.
+- Reorder navigation.
+- Add external links.
+- Enable or disable menu items.
+- Manage footer navigation.
+
+## Content Manager
+
+- Manage announcement bars.
+- Manage promotional banners.
+- Manage static pages.
+- Manage FAQ.
+- Manage footer content.
+- Manage social links.
+
+## Language Manager
+
+- English translations.
+- Sinhala translations.
+- Translation editing.
+- Missing translation indicators.
+- Default language configuration.
+
+## SEO Manager
+
+- Global website title.
+- Meta descriptions.
+- Page-specific titles.
+- Open Graph images.
+- Social sharing metadata.
+- Sitemap configuration.
+- Robots configuration.
+- Canonical URLs.
+
+## Advertising Manager
+
+- Configure advertisement areas.
+- Enable or disable ads.
+- Configure banner placements.
+- Manage advertisements.
+- Set campaign dates.
+- View basic advertising performance.
+- Clearly label sponsored placements.
+
+Never inject untrusted advertising scripts into the application.
+
+## Sponsored Tools Manager
+
+- Add sponsored listings.
+- Set campaign periods.
+- Feature approved listings.
+- Display a visible Sponsored label.
+- Track campaign performance.
+- Disable expired campaigns.
+
+## Maintenance Manager
+
+- Enable maintenance mode.
+- Display a custom maintenance message.
+- Allow authorized administrators to access the site.
+- Disable maintenance mode.
+
+## General Settings
+
+- Website name.
+- Website description.
+- Contact information.
+- Social accounts.
+- Public links.
+- Download limits.
+- Upload limits.
+- Feature switches.
+- Registration controls.
+- Moderation settings.
+- Notification settings.
+
+All configuration should be stored safely in Firestore or suitable server-side configuration.
+
+Validate all administrator input.
+
+Keep an audit history of important changes.
+
+# 18. DONATIONS AND MONETIZATION
+
+FREETOOL should remain free for normal users.
+
+Support these optional funding methods:
+
+## Bank Transfer Donations
+
+Provide an admin-managed donation section.
+
+Administrators can configure:
+
+- Bank name.
+- Account holder.
+- Account number.
+- Branch.
+- Transfer instructions.
+- Donation message.
+- Optional contact details.
+
+Allow administrators to enable or disable the donation page.
+
+Do not assume or invent bank account information.
+
+Never display unapproved private banking details.
+
+Keep donation-related administrative records private.
+
+## Advertisements
+
+Support configurable advertisements and banner positions.
+
+## Sponsored Listings
+
+Allow administrators to manage sponsored software and tools.
+
+Always distinguish sponsored listings from ordinary community listings.
+
+Do not introduce compulsory paid subscriptions or paid download restrictions.
+
+Do not use deceptive advertisements or hidden promotional placements.
+
+# 19. DATABASE DESIGN
+
+Design a scalable Firestore data structure.
+
+Suggested collections:
+
+- users
+- publicProfiles
+- tools
+- software
+- applications
+- projects
+- categories
+- subcategories
+- tags
+- releases
+- reviews
+- comments
+- favorites
+- follows
+- downloads
+- notifications
+- reports
+- moderationQueue
+- uploadedFiles
+- siteSettings
+- homepageSections
+- navigationMenus
+- translations
+- announcements
+- staticPages
+- advertisements
+- sponsoredCampaigns
+- donationSettings
+- analytics
+- auditLogs
+- featureFlags
+
+Choose appropriate document structures, subcollections, indexes, and references.
+
+Do not duplicate large unnecessary objects.
+
+Use server timestamps.
+
+Use pagination.
+
+Use transactions or atomic operations for important counters and state transitions.
+
+Define appropriate retention rules for logs and analytics.
+
+Separate private user information from public profile information.
+
+Create documentation explaining the database structure.
+
+# 20. FIREBASE SECURITY ARCHITECTURE
+
+Implement security from the beginning.
+
+Required:
+
+- Firestore Security Rules.
+- Firebase Storage Security Rules.
+- Role-based authorization.
+- Firebase Authentication.
+- Google Authentication.
+- Firebase App Check.
+- Input validation.
+- Server-side authorization.
+- Rate limiting.
+- Secure error handling.
+- Restricted file access.
+- Protected administrative actions.
+- Audit logging.
+
+Start with deny-by-default Firestore and Storage rules.
+
+Users can edit only their own allowed records.
+
+Public users can read only intended public content.
+
+Private documents must never be publicly accessible.
+
+Privileged operations must run through trusted backend code.
+
+Never put Firebase Admin SDK credentials in the frontend.
+
+Never store API keys or secrets in public Firestore documents.
+
+Use environment variables for public project configuration where appropriate and secret management for private credentials.
+
+Test security rules using Firebase Emulator Suite.
+
+# 21. PWA FEATURES
+
+Build FREETOOL as a Progressive Web App.
+
+Include:
+
+- Web app manifest.
+- App icons.
+- Installability.
+- Service worker.
+- Offline fallback page.
+- Responsive experience.
+- Install prompt.
+- Update notification.
+- App-like navigation.
+- Cached public assets.
+- Safe offline browsing of selected public information.
+
+Do not cache private user information or authentication-sensitive content in public caches.
+
+Do not automatically cache executable downloads.
+
+Support proper service-worker update and cache versioning.
+
+The website must remain usable without installing the PWA.
+
+# 22. INTERNATIONALIZATION
+
+Support English and Sinhala throughout the entire interface.
+
+Do not hardcode visible interface text directly in components.
+
+Use an organized translation system.
+
+Support:
+
+- Language switcher.
+- Sinhala typography.
+- Unicode text.
+- Localized dates.
+- Localized numbers.
+- Language preferences.
+- Translation fallback.
+- Admin-editable translations.
+
+English is the default language.
+
+# 23. PERFORMANCE AND ACCESSIBILITY
+
+Build for real-world performance.
+
+Requirements:
+
+- Lazy loading.
+- Image optimization.
+- Responsive images.
+- Code splitting.
+- Efficient React rendering.
+- Database query optimization.
+- Pagination.
+- Caching.
+- Error boundaries.
+- Loading skeletons.
+- Accessible keyboard navigation.
+- Semantic HTML.
+- Proper contrast.
+- Screen reader labels.
+
+Target strong Core Web Vitals.
+
+Avoid oversized dependencies and unnecessary animations.
+
+# 24. SEO AND DISCOVERABILITY
+
+Implement:
+
+- Search-engine-friendly URLs.
+- Dynamic page titles.
+- Meta descriptions.
+- Open Graph.
+- Twitter/X card metadata.
+- Sitemap generation.
+- Robots.txt.
+- Canonical URLs.
+- Structured data where appropriate.
+- Breadcrumbs.
+- Proper indexing of public tool and project pages.
+
+Private dashboards, admin routes, private user data, and restricted pages must not be indexed.
+
+# 25. NOTIFICATIONS
+
+Implement an internal notification system.
+
+Notify users about:
+
+- New tool releases.
+- New software versions.
+- Comments.
+- Reviews.
+- Moderation decisions.
+- Followed developer updates.
+- Account security changes.
+- Important platform announcements.
+
+Include:
+
+- Read/unread status.
+- Mark all as read.
+- Notification preferences.
+- Notification history.
+
+Web push notifications may be added when configured and supported.
+
+Never assume browser notification permission.
+
+# 26. ANALYTICS
+
+Provide useful owner and developer analytics.
+
+Track appropriate events:
+
+- Tool views.
+- Software views.
+- Download events.
+- Search activity.
+- Category popularity.
+- New registrations.
+- Project publications.
+- Submission activity.
+
+Respect user privacy.
+
+Avoid collecting unnecessary personal data.
+
+Use aggregated analytics wherever possible.
+
+Give developers access only to analytics for their own listings.
+
+Do not allow developers to view private information about downloaders.
+
+# 27. LEGAL AND CONTENT TRUST
+
+Add:
+
+- Terms of Service.
+- Privacy Policy.
+- Community Guidelines.
+- Copyright and Takedown Policy.
+- Security Reporting Policy.
+- File Upload Policy.
+
+Users must confirm their right to upload and distribute submitted material.
+
+Respect software licenses.
+
+Do not mirror copyrighted software without permission.
+
+Provide a reporting and removal process for copyright infringement.
+
+Clearly identify third-party websites and external download destinations.
+
+Do not imply that FREETOOL officially endorses every external project.
+
+# 28. IMPLEMENTATION PHASES
+
+Work through the following phases in order.
+
+Do not stop after creating a design or a basic scaffold.
+
+## Phase 0 — Inspect Existing Environment
+
+First inspect:
+
+- Existing project files.
+- Existing code structure.
+- Installed dependencies.
+- Existing Firebase configuration.
+- Existing hosting setup.
+- Existing domain configuration.
+- Build configuration.
+- Deployment process.
+
+Preserve useful existing code.
+
+Do not overwrite or delete important existing files without permission.
+
+Identify missing configuration.
+
+Prepare an implementation checklist.
+
+If essential credentials or owner-controlled settings are unavailable, create clear setup instructions and safe placeholders rather than inventing values.
+
+## Phase 1 — Foundation
+
+- Set up frontend architecture.
+- Set up design system.
+- Create responsive layouts.
+- Create reusable components.
+- Configure routing.
+- Configure localization.
+- Set up Firebase modular SDK.
+- Prepare environment configuration.
+
+## Phase 2 — Authentication and Database
+
+- Implement registration.
+- Implement login.
+- Implement Google authentication.
+- Implement password reset.
+- Create profile management.
+- Create Firestore structures.
+- Create Security Rules.
+- Create initial owner setup documentation.
+
+## Phase 3 — Tools Directory
+
+- Build categories.
+- Build tool listings.
+- Build search.
+- Build filters.
+- Build sorting.
+- Build detail pages.
+- Build featured and trending sections.
+
+## Phase 4 — Developer and Community System
+
+- Build developer dashboard.
+- Build submission workflows.
+- Build project publishing.
+- Build web app directory.
+- Build reviews.
+- Build comments.
+- Build favorites.
+- Build notifications.
+
+## Phase 5 — Downloads and Security
+
+- Integrate Cloud Storage.
+- Implement upload validation.
+- Implement secure file references.
+- Implement quarantine.
+- Implement scanning integration interface.
+- Implement release management.
+- Implement secure downloads.
+- Implement download history.
+
+## Phase 6 — Administration
+
+- Build complete Admin Dashboard.
+- Implement role management.
+- Implement moderation queue.
+- Implement content management.
+- Implement website customization.
+- Implement branding settings.
+- Implement homepage builder.
+- Implement SEO settings.
+- Implement advertisements and sponsored listings.
+- Implement donation settings.
+- Implement maintenance mode.
+
+## Phase 7 — PWA and Final UI
+
+- Configure installability.
+- Implement service worker.
+- Implement offline fallback.
+- Implement theme switching.
+- Optimize mobile experience.
+- Polish animations and transitions.
+
+## Phase 8 — Testing and Production Readiness
+
+- Test authentication.
+- Test user permissions.
+- Test Firestore rules.
+- Test Storage rules.
+- Test upload validation.
+- Test downloads.
+- Test moderation.
+- Test admin privileges.
+- Test responsive layouts.
+- Test PWA installation.
+- Test offline mode.
+- Test navigation.
+- Test SEO.
+- Test accessibility.
+- Test performance.
+- Test deployment build.
+
+Fix errors before declaring a feature completed.
+
+# 29. TESTING REQUIREMENTS
+
+Use automated testing wherever practical.
+
+Include:
+
+- Unit tests.
+- Component tests.
+- Integration tests.
+- Authentication tests.
+- Firestore emulator tests.
+- Storage rules tests.
+- Backend function tests.
+- Role permission tests.
+- Critical workflow tests.
+- Production build tests.
+
+Test unauthorized access explicitly.
+
+Test that ordinary users cannot become administrators.
+
+Test that quarantined files cannot be downloaded.
+
+Test that reported content can be reviewed and removed.
+
+Test that an administrator's changes appear correctly in the public website.
+
+# 30. DEPLOYMENT AND DOCUMENTATION
+
+Prepare the project for the owner's existing hosting environment.
+
+Do not assume the hosting provider.
+
+Determine whether it supports static hosting, server-side functions, custom domains, HTTPS, and SPA routing.
+
+If the hosting cannot run the required backend functions, explain the Firebase services needed and configure a compatible architecture.
+
+Create:
+
+- README.md
+- ARCHITECTURE.md
+- FIREBASE_SETUP.md
+- DATABASE_SCHEMA.md
+- SECURITY.md
+- DEPLOYMENT.md
+- ADMIN_GUIDE.md
+- ENVIRONMENT_VARIABLES.md
+- TESTING.md
+
+Create a safe `.env.example`.
+
+Do not commit real secrets.
+
+Document:
+
+- Firebase project setup.
+- Google Login configuration.
+- Firestore setup.
+- Storage setup.
+- App Check setup.
+- Required billing configuration.
+- Environment variables.
+- Owner account creation.
+- Hosting configuration.
+- Domain configuration.
+- Deployment commands.
+- Backup process.
+- Security procedures.
+
+Provide exact commands for the actual selected project setup.
+
+Never claim deployment was completed unless it was actually completed.
+
+# 31. IMPORTANT CODING RULES
+
+You must follow these rules:
+
+1. Build real functionality, not just a beautiful UI.
+2. Never use fake authentication.
+3. Never create buttons that do nothing.
+4. Never use placeholder actions and claim they work.
+5. Do not use fake statistics in production.
+6. Do not claim a security scan passed when no scan occurred.
+7. Do not expose private credentials.
+8. Do not weaken Firestore rules to make the application work.
+9. Do not trust client-side role checks alone.
+10. Use reusable components.
+11. Write readable TypeScript.
+12. Use consistent error handling.
+13. Validate data on both frontend and backend.
+14. Keep configuration manageable.
+15. Optimize database usage and storage costs.
+16. Make all important admin actions auditable.
+17. Preserve the owner's existing project and configuration.
+18. Use current stable documentation when selecting Firebase features.
+19. Never silently skip an implementation requirement.
+20. Clearly explain anything that requires additional external services, billing, credentials, or owner approval.
+
+For a service that requires an API key or third-party integration, implement a proper adapter and configuration interface. Do not simulate a successful integration.
+
+# 32. FINAL ACCEPTANCE CRITERIA
+
+FREETOOL is not considered complete merely because the homepage looks attractive.
+
+The implementation must demonstrate the following:
+
+- A working homepage.
+- Real user registration and login.
+- Working Google Login configuration.
+- Real user profiles.
+- Functional AI Tools directory.
+- Functional software directory.
+- Functional application directory.
+- Functional project publishing.
+- Functional developer dashboard.
+- Functional search and filters.
+- Real database persistence.
+- Secure file upload and download workflows.
+- Secure moderation workflow.
+- Functional reviews and comments.
+- Favorites and download history.
+- Complete administrator dashboard.
+- Admin-managed website customization.
+- Working category management.
+- Working homepage customization.
+- English and Sinhala support.
+- Light and Dark themes.
+- Donation information management.
+- Advertisement and sponsored content management.
+- Installable PWA.
+- Responsive mobile interface.
+- Tested security rules.
+- Production build.
+- Complete technical documentation.
+
+Provide a feature checklist showing:
+
+- Completed.
+- Requires owner configuration.
+- Requires an external service.
+- Not implemented.
+
+Never mark an item completed without testing its actual functionality.
+
+# 33. HOW TO START
+
+Start by inspecting the existing project and hosting environment.
+
+Then:
+
+1. Explain your understanding of FREETOOL.
+2. Identify the existing technology and configuration.
+3. Prepare the architecture and implementation checklist.
+4. Begin building the actual application.
+5. Implement working features in logical phases.
+6. Run tests after each major phase.
+7. Fix errors instead of hiding them.
+8. Keep a clear record of completed and remaining features.
+9. Generate complete setup and deployment documentation.
+
+Do not spend the entire task producing a proposal.
+
+Do not stop after generating a homepage.
+
+Build the actual working application.
+
+**THE FINAL GOAL:**
+
+Create FREETOOL as a beautiful, professional, fully functional, scalable, customizable, secure, bilingual, all-in-one AI Tools, Software, Applications, Open-Source Projects, and Developer Community platform.
+
+It should feel like a professionally engineered international SaaS product, not an ordinary AI-generated template.
+
+**Build FREETOOL. Make it useful. Make it scalable. Make every important feature work.**

@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account metadata and role status isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["user", "trusted_contributor", "moderator", "admin", "owner"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "banned"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "si"] },
+        "preferredTheme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public developer profile without private PII unless explicitly enabled.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "location": { "type": "string", "maxLength": 80 },
+        "website": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "publishedCount": { "type": "number" },
+        "followerCount": { "type": "number" },
+        "isVerifiedContributor": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "joinedAt", "updatedAt"]
+    },
+    "AdminRoleRecord": {
+      "title": "AdminRoleRecord",
+      "description": "Server/owner-governed privileged role registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["moderator", "admin", "owner"] },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "assignedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "assignedBy", "assignedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic category or nested subcategory loaded from Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameSi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "descriptionEn": { "type": "string", "maxLength": 300 },
+        "descriptionSi": { "type": "string", "maxLength": 400 },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 512 },
+        "parentId": { "type": "string", "maxLength": 64 },
+        "order": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "nameEn", "nameSi", "order", "enabled", "createdAt", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "AI Tool, Software, Application, Web App, or Open-Source Project listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "type": { "type": "string", "enum": ["ai_tool", "software", "application", "web_app", "open_source"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "shortDesc": { "type": "string", "minLength": 10, "maxLength": 260 },
+        "shortDescSi": { "type": "string", "maxLength": 360 },
+        "longDesc": { "type": "string", "minLength": 20, "maxLength": 8000 },
+        "longDescSi": { "type": "string", "maxLength": 8000 },
+        "categoryId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subcategoryId": { "type": "string", "maxLength": 64 },
+        "tags": { "type": "array" },
+        "platforms": { "type": "array" },
+        "pricingModel": { "type": "string", "enum": ["completely_free", "open_source", "freeware", "freemium", "paid"] },
+        "license": { "type": "string", "maxLength": 60 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUsername": { "type": "string", "maxLength": 40 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 512 },
+        "coverUrl": { "type": "string", "maxLength": 512 },
+        "officialUrl": { "type": "string", "maxLength": 512 },
+        "githubUrl": { "type": "string", "maxLength": 512 },
+        "docsUrl": { "type": "string", "maxLength": 512 },
+        "demoUrl": { "type": "string", "maxLength": 512 },
+        "downloadUrl": { "type": "string", "maxLength": 512 },
+        "latestVersion": { "type": "string", "maxLength": 32 },
+        "checksumSha256": { "type": "string", "maxLength": 64 },
+        "systemRequirements": { "type": "string", "maxLength": 1000 },
+        "installInstructions": { "type": "string", "maxLength": 2000 },
+        "changelog": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["published", "flagged", "hidden", "rejected", "draft"] },
+        "isFeatured": { "type": "boolean" },
+        "isSponsored": { "type": "boolean" },
+        "sponsorLabel": { "type": "string", "maxLength": 40 },
+        "viewCount": { "type": "number" },
+        "downloadCount": { "type": "number" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "favoriteCount": { "type": "number" },
+        "likeCount": { "type": "number" },
+        "rightConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "type", "name", "shortDesc", "longDesc", "categoryId", "pricingModel", "ownerId", "status", "rightConfirmed", "createdAt", "updatedAt"]
+    },
+    "Release": {
+      "title": "Release",
+      "description": "Versioned software or project release with SHA-256 and security scan state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "platform": { "type": "string", "maxLength": 32 },
+        "downloadMethod": { "type": "string", "enum": ["hosted", "github", "external"] },
+        "downloadUrl": { "type": "string", "maxLength": 512 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "fileSizeBytes": { "type": "number" },
+        "checksumSha256": { "type": "string", "maxLength": 64 },
+        "scanState": { "type": "string", "enum": ["not_required", "quarantined", "scanning", "clean", "flagged", "manual_review"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "version", "platform", "downloadMethod", "scanState", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User rating and review for a listing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "rating", "body", "status", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Community discussion comment on a listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "displayName", "body", "status", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for suspicious, copyrighted, or unsafe content.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["listing", "comment", "review", "user"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "targetId", "reporterId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "UploadedFile": {
+      "title": "UploadedFile",
+      "description": "Quarantine-aware uploaded file metadata record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "checksumSha256": { "type": "string", "maxLength": 64 },
+        "scanState": { "type": "string", "enum": ["quarantined", "scanning", "clean", "flagged", "rejected", "manual_approved"] },
+        "scanDetails": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "fileName", "sizeBytes", "scanState", "createdAt", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Admin-managed site branding, homepage sections, SEO, navigation, and donation settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Admin-managed labelled advertisement or sponsor banner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "placement": { "type": "string", "enum": ["hero_banner", "directory_inline", "sidebar", "footer"] },
+        "sponsorName": { "type": "string", "maxLength": 80 },
+        "targetUrl": { "type": "string", "maxLength": 512 },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "placement", "sponsorName", "targetUrl", "enabled", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative and moderation audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account metadata, role, and account status."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public developer profile visible to community members."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRoleRecord" },
+      "description": "Authoritative RBAC admin/moderator registry."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Dynamic categories and subcategories."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Unified directory of AI Tools, Software, Applications, Web Apps, and Open-Source Projects."
+    },
+    "/listings/{listingId}/releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/Release" },
+      "description": "Versioned release records for a listing."
+    },
+    "/listings/{listingId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified user reviews keyed by reviewer UID."
+    },
+    "/listings/{listingId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Community comments on a listing."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation and takedown reports."
+    },
+    "/uploadedFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/UploadedFile" },
+      "description": "Quarantined and scanned file upload metadata."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Admin-managed site customization, SEO, navigation, and donation settings."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Configured banner advertisements and sponsored campaigns."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only administrative audit logs."
+    }
+  }
+}

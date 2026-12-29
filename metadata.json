@@ -1,0 +1,6 @@
+{
+  "name": "FREETOOL",
+  "description": "All-in-One AI Tools, Software, Applications, Open-Source Projects, and Developer Community Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

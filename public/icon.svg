@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0B1120"/>
+  <path d="M138 140C138 122.327 152.327 108 170 108H374C386.15 108 396 117.85 396 130C396 164.242 368.242 192 334 192H222V244H324C346.091 244 364 261.909 364 284C364 306.091 346.091 324 324 324H222V386C222 399.255 211.255 410 198 410H166C150.536 410 138 397.464 138 382V140Z" fill="url(#ftBlue)"/>
+  <path d="M222 244H338C357.882 244 374 260.118 374 280C374 299.882 357.882 316 338 316H222V386C222 399.255 211.255 410 198 410H168C152 410 144 396 154 376L222 244Z" fill="url(#ftAmber)"/>
+  <rect x="92" y="88" width="28" height="28" rx="6" fill="#0EA5E9"/>
+  <rect x="130" y="72" width="20" height="20" rx="5" fill="#38BDF8"/>
+  <rect x="130" y="106" width="22" height="22" rx="5" fill="#F59E0B"/>
+  <defs>
+    <linearGradient id="ftBlue" x1="138" y1="108" x2="396" y2="324" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="ftAmber" x1="154" y1="244" x2="374" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+</svg>

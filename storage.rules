@@ -1,0 +1,57 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidFileId(name) {
+      return name.size() >= 1 && name.size() <= 160 && name.matches('^[a-zA-Z0-9._\\-]+$');
+    }
+
+    // Public listing images & brand assets (size bounded to 10MB, image types only)
+    match /public-assets/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && request.auth.uid == userId &&
+        isValidFileId(fileName) &&
+        request.resource != null &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(png|jpeg|webp|gif|svg\\+xml)');
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Quarantined software releases (max 100MB default, strict extension/type allowlist, never overwrite another user's path)
+    match /quarantine/{userId}/{listingId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || request.auth.token.email == 'mesandub@gmail.com');
+      allow write: if isSignedIn() && request.auth.uid == userId &&
+        isValidFileId(fileName) &&
+        request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 100 * 1024 * 1024 &&
+        request.resource.contentType in [
+          'application/zip',
+          'application/x-zip-compressed',
+          'application/octet-stream',
+          'application/vnd.android.package-archive',
+          'application/x-msdownload',
+          'application/x-deb',
+          'application/gzip',
+          'application/pdf',
+          'text/plain',
+          'text/markdown'
+        ];
+      allow delete: if isSignedIn() && (request.auth.uid == userId || request.auth.token.email == 'mesandub@gmail.com');
+    }
+
+    // Verified clean releases (read-only for clients; promoted by backend/admin pipeline)
+    match /releases/{userId}/{listingId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && request.auth.token.email == 'mesandub@gmail.com';
+    }
+  }
+}
